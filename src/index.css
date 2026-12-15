@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121212);
+  --ink: light-dark(#141414, #f2f2f2);
+  --muted: light-dark(#5f5f5f, #a8a8a8);
+  --panel: light-dark(#f1f1ef, #1e1e1e);
+  --line: light-dark(#dcdcd8, #333);
+  --accent: #ff4f1a;
+  --accent-ink: #ffffff;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.6 'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
+  overflow-x: clip;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+
+.top {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 28px 20px 24px;
+}
+.top h1 { margin: 0 auto; max-width: 880px; font-size: clamp(32px, 6vw, 48px); line-height: 1.05; font-weight: 900; }
+.sub { margin: 10px auto 0; max-width: 880px; color: color-mix(in srgb, var(--bg) 75%, transparent); }
+
+.wrap { position: relative; max-width: 880px; margin: 0 auto; padding: 20px 20px 40px; }
+/* スマホでは右横のボタンに被らないよう右側を空ける */
+@media (pointer: coarse) { .wrap { padding-right: 76px; } }
+
+.stage { position: relative; background: var(--panel); border-radius: 16px; overflow: hidden; }
+.stage figure { margin: 0; }
+.stage img { display: block; width: 100%; max-height: 62vh; object-fit: contain; background: #000; }
+.stage figcaption { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 16px; }
+.tag { background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 99px; }
+.meta { color: var(--muted); font-size: 14px; margin-left: auto; }
+
+.empty {
+  width: 100%; min-height: 46vh; display: grid; place-content: center; justify-items: center; gap: 6px;
+  border: 3px dashed var(--line); border-radius: 16px; background: none; color: var(--muted);
+}
+.empty svg { width: 56px; height: 56px; color: var(--accent); }
+.empty strong { color: var(--ink); font-size: 20px; }
+
+.busy {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bg) 70%, transparent); font-weight: 700;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn {
+  min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 700;
+  border: 2px solid var(--ink); background: none;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.history { margin-top: 36px; }
+.history h2 { margin: 0; font-size: 22px; }
+.hint { margin: 2px 0 14px; color: var(--muted); font-size: 14px; }
+.history ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.history li { position: relative; }
+.thumb { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 3px solid transparent; border-radius: 12px; overflow: hidden; background: var(--panel); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.history li.on .thumb { border-color: var(--accent); }
+.del {
+  position: absolute; top: -8px; right: -8px; width: 30px; height: 30px; border-radius: 50%;
+  border: 0; background: var(--ink); color: var(--bg); font-size: 18px; line-height: 1;
+}
+
+.dropcover {
+  position: absolute; inset: 8px; display: grid; place-items: center; border-radius: 16px;
+  border: 4px dashed var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--bg));
+  font-size: 24px; font-weight: 900; pointer-events: none;
+}
+
+/* 右横固定のカメラボタン */
+.side-cam {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 10;
+  width: 64px; padding: 16px 0; display: grid; justify-items: center; gap: 4px;
+  border: 0; border-radius: 16px 0 0 16px; background: var(--accent); color: var(--accent-ink);
+  font-size: 13px; font-weight: 700; box-shadow: 0 6px 20px rgb(0 0 0 / .25);
+  padding-right: env(safe-area-inset-right);
+}
+.side-cam:active { transform: translateY(-50%) scale(.96); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 20;
+  display: flex; gap: 14px; align-items: center; width: max-content; max-width: calc(100vw - 32px);
+  background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .3);
+}
+.toast button { background: none; border: 0; color: var(--accent); font-weight: 700; min-height: 32px; white-space: nowrap; }
+
+.foot { max-width: 880px; margin: 0 auto; padding: 0 20px 32px; color: var(--muted); font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
